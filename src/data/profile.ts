@@ -65,7 +65,7 @@ export const education = [
     school: 'IIIT Delhi',
     degree: 'B.Tech Computer Science & Engineering',
     years: '2019–23',
-    note: '9.32/10, top 10%. B.Tech project on predicting mood from lifestyle data, advised by Dr. Pankaj Jalote; poster at RIISE 2022.',
+    note: '9.32/10, top 10%. Dean’s List Award for Academic Excellence, 2020–21 and 2021–22.',
   },
 ];
 export type Project = {
