@@ -40,8 +40,7 @@ export default function Home() {
       <div className='mt-10 space-y-4 leading-relaxed'>
         <p className='text-lg'>
           I&rsquo;ve worked on <strong className='font-semibold'>machine translation and speech for low-resource languages</strong>,
-          and I&rsquo;m interested in research on <strong className='font-semibold'>inclusive speech</strong>. I&rsquo;m looking for a{' '}
-          <strong className='font-semibold'>Master&rsquo;s thesis internship in AI research</strong>.
+          and I&rsquo;m interested in research on <strong className='font-semibold'>inclusive speech</strong>.
         </p>
         <p className='text-muted'>
           Before my MSc, I spent three years as a full-time software engineer across frontend, backend and DevOps, and then
