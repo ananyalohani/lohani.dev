@@ -73,7 +73,16 @@ export default function Home() {
       <Section title='Education'>
         {education.map((e) => (
           <Entry key={e.school} date={e.years} title={e.school} meta={e.degree}>
-            {e.note}
+            {e.note.length > 0 &&
+              e.note.map((part, i) =>
+                typeof part === 'string' ? (
+                  part
+                ) : (
+                  <a key={i} href={part.href} target='_blank' rel='noopener' className='link'>
+                    {part.text}
+                  </a>
+                ),
+              )}
           </Entry>
         ))}
       </Section>

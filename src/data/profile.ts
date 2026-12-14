@@ -54,25 +54,33 @@ export const earlier: { org: string; role: string; years: string }[] = [
   { org: 'Microsoft Engage', role: 'Mentee', years: '2021' },
 ];
 
-export const education = [
+export type NotePart = string | { text: string; href: string };
+
+export const education: { school: string; degree: string; years: string; note: NotePart[] }[] = [
   {
     school: 'TU Delft',
     degree: 'MSc Data Science & AI Technology',
     years: '2026–',
-    note: '',
+    note: [
+      'Specializing in ',
+      { text: 'Advanced ML', href: 'https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology/programme/themes/advanced-machine-learning' },
+      ' and ',
+      { text: 'Language & Speech Technology', href: 'https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology/programme/themes/language-and-speech-technology' },
+      '.',
+    ],
   },
   {
     school: 'IIIT Delhi',
     degree: 'B.Tech Computer Science & Engineering',
     years: '2019–23',
-    note: '9.32/10, top 10%. Dean’s List Award for Academic Excellence, 2020–21 and 2021–22.',
+    note: ['9.32/10, top 10%. Dean’s List Award for Academic Excellence, 2020–21 and 2021–22.'],
   },
 ];
 export type Project = {
   title: string;
   description: string;
   image: string;
-  href: string;
+  href?: string;
   tags: string[];
 };
 
@@ -83,6 +91,12 @@ export const projects: Project[] = [
     image: '/images/projects/teams.png',
     href: 'https://github.com/ananyalohani/teams',
     tags: ['Next.js', 'Express', 'MongoDB', 'Twilio'],
+  },
+  {
+    title: 'Retcon',
+    description: 'Landing page for Retcon, a decentralized ecosystem for creating and trading in-game assets using generative ML.',
+    image: '/images/projects/retcon.png',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
     title: 'Pixell',
@@ -97,6 +111,33 @@ export const projects: Project[] = [
     image: '/images/projects/ecstacy.jpeg',
     href: 'https://github.com/ecstacy-fcs/client',
     tags: ['Next.js', 'Express', 'Prisma'],
+  },
+  {
+    title: 'Byld, IIIT Delhi',
+    description: 'The official website of Byld, the software development club of IIIT Delhi.',
+    image: '/images/projects/byld-iiitd.png',
+    href: 'https://github.com/IIIT-Delhi/byld.iiitd.edu.in',
+    tags: ['SvelteKit', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    title: 'Tiiime',
+    description: 'Prototype of a crowdsourced time-management app for IIIT Delhi students.',
+    image: '/images/projects/tiiime.png',
+    tags: ['Figma', 'UI/UX', 'Prototyping'],
+  },
+  {
+    title: 'Mausam',
+    description: 'Single-page weather app showing a six-day forecast from the Metaweather API.',
+    image: '/images/projects/mausam.png',
+    href: 'https://github.com/ananyalohani/mausam',
+    tags: ['React', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    title: 'Color Switch',
+    description: 'Desktop clone of the mobile game Color Switch, built with object-oriented and event-driven programming.',
+    image: '/images/projects/color-switch.png',
+    href: 'https://github.com/ananyalohani/color-switch-java',
+    tags: ['Java', 'JavaFX'],
   },
   {
     title: 'lohanish',
@@ -126,6 +167,7 @@ export type AcademicProject = {
   context: string;
   year: string;
   summary: string;
+  tags: string[];
   links: { label: string; href: string }[];
 };
 
@@ -136,6 +178,7 @@ export const academicProjects: AcademicProject[] = [
     year: '2022',
     summary:
       'Identified behavioural and physiological measures of mood (sleep, activity, music, screen time), built a web prototype collecting them from Google Fit and Last.fm, and proposed logistic regression to forecast PHQ-8 scores. Poster at RIISE 2022.',
+    tags: ['Literature review', 'Google Fit API', 'Last.fm API', 'Logistic regression'],
     links: [
       { label: 'Poster', href: 'https://drive.google.com/file/d/1dpc6xvu9pWx2g6SkjJPHWXYdZRQo_RkJ/view' },
     ],
@@ -146,6 +189,7 @@ export const academicProjects: AcademicProject[] = [
     year: '2022',
     summary:
       'Compared Ridge, Random Forest, SVR and LSTM models for hourly PM2.5 forecasting on multivariate pollution and weather series; ensemble stacking reached 39.7 RMSE, about 43% better than baseline.',
+    tags: ['Time series', 'Feature engineering', 'LSTM', 'Ensemble stacking'],
     links: [
       { label: 'Report', href: 'https://drive.google.com/file/d/1ZByeB1y5Ab5REFXQ-7PCvaUmCrzMNnbm/view' },
     ],
@@ -156,6 +200,7 @@ export const academicProjects: AcademicProject[] = [
     year: '2022',
     summary:
       'Implemented GMRES and Conjugate Gradient in NumPy using Krylov subspace and Arnoldi methods for large sparse systems, matching SciPy to a relative error of 1e-12 to 1e-10.',
+    tags: ['Python', 'NumPy', 'Krylov subspace methods', 'Numerical linear algebra'],
     links: [
       { label: 'Report', href: '/reports/gmres-conjugate-gradient.pdf' },
       { label: 'Code', href: 'https://github.com/ananyalohani/gmres-and-conjugate-gradient' },
