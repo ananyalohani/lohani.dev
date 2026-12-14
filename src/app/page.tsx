@@ -48,7 +48,7 @@ export default function Home() {
         </p>
         <p className='text-muted'>
           Before my master&rsquo;s, I spent three years as a full-time software engineer across frontend, backend and DevOps, and then
-          moved into AI engineering at Karya. I have a bad habit of not being able to sit still, so during my bachelor&rsquo;s
+          moved into AI engineering at Karya. I have a terrible habit of not being able to sit still, so during my bachelor&rsquo;s
           I also worked part-time for several startups.
         </p>
       </div>
