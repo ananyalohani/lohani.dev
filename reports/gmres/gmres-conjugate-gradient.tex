@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{algorithm}
+\usepackage{float}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{codebg}{HTML}{F7F7F5}
+\definecolor{codecomment}{HTML}{8A8A8A}
+\definecolor{codekeyword}{HTML}{8E3B9E}
+\definecolor{codenumber}{HTML}{A06A00}
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{codekeyword},
+  commentstyle=\color{codecomment}\itshape,
+  frame=none,
+  xleftmargin=1em,
+  framexleftmargin=1em,
+  aboveskip=1em,
+  belowskip=1em,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+}
+
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{GMRES and Conjugate Gradient}
+\author{Ananya Lohani\\[2pt]\small MTH573: Scientific Computing, IIIT Delhi, Monsoon 2022}
+\date{}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+The GMRES (Generalized Minimal Residual) algorithm is an iterative method for solving linear systems of equations. It improves an initial approximation to the solution by minimizing the residual error at each iteration. GMRES is efficient and robust, especially for large and sparse coefficient matrices, and can be used in a variety of applications.
+
+The Conjugate Gradient (CG) algorithm is an iterative method for solving systems of linear equations. It is a variant of the gradient descent method, which is used to minimize the residual error of a linear system. CG is an efficient and reliable algorithm, especially when the coefficient matrix is symmetric and positive definite.
+
+Both the algorithms use the method of linear least squares to solve the linear system of equations by minimizing the residual on each iteration.
+
+\section{Problem Statement}
+The problem of solving a linear system of equations is as follows:
+\[
+\text{Given a matrix } A \in \R^{m\times n} \text{ and a vector } \bm b \in \R^m, \text{ find a vector } \bm x \in \R^n \text{ such that } A\bm x = \bm b.
+\]
+Both the GMRES and Conjugate Gradient algorithms operate on square matrices, i.e.\ matrices that belong to $\R^{n\times n}$.
+
+Alternatively, the problem may be defined as finding a vector $\bm x$ such that the norm of the residual vector $\bm r$ is exactly, or approximately in the numerical scope, zero:
+\[
+\text{Given } A \in \R^{n\times n} \text{ and } \bm b \in \R^n, \text{ find } \bm x \in \R^n \text{ such that}
+\]
+\begin{align*}
+\bm r &:= \bm b - A\bm x,\\
+\bm x &= \argmin_{\bm x} \|\bm r\|_2 = \argmin_{\bm x} \|\bm b - A\bm x\|_2,
+\end{align*}
+i.e.\ the 2-norm of the residual vector $\bm r \in \R^n$ is minimized, or zero.
+
+\section{Krylov Subspaces}
+Krylov subspaces are a particular type of vector space that is used in numerical linear algebra to solve linear systems of equations, compute matrix functions, and perform eigenvalue decomposition. They are named after the Russian mathematician Aleksandr Mikhailovich Krylov (1863--1945), who introduced the concept in the early 20th century.
+
+Given a matrix $A$ and a vector $\bm v$, the Krylov subspace of order $m$ is defined as the linear span of the following sequence of vectors:
+\[
+\mathcal{K}_m(A, \bm v) := \operatorname{span}\{\bm v, A\bm v, A^2\bm v, \dots, A^{m-1}\bm v\},
+\]
+where $A^i$ denotes the $i$-th power of the matrix $A$. The Krylov subspace is a subspace of the vector space in which the matrix $A$ and the vector $\bm v$ are defined.
+
+Krylov subspaces are often used in iterative methods for solving linear systems of equations, such as the Conjugate Gradient method and the GMRES algorithm. They have the advantage of requiring only matrix--vector multiplications, which can be computed efficiently for large matrices, and can be used to approximate the solution to the linear system with a specified accuracy.
+
+\section{GMRES (Generalised Minimum Residual)}
+The GMRES algorithm utilizes properties of Krylov subspaces and Arnoldi's method to minimize the residual at each iteration to find a solution to the linear system of equations.
+
+\subsection{Use of Krylov Subspaces}
+One of the key steps in the GMRES method is the construction of the Krylov subspace, which is used to approximate the solution to the linear system. By restricting the search space to the Krylov subspace, the GMRES method can compute an approximate solution more efficiently, as it avoids the need to compute matrix--matrix multiplications.
+
+In addition, the Krylov subspace has the property that the residual vector (the difference between the exact solution and the approximate solution) belongs to the Krylov subspace. This allows the GMRES method to construct an iterative solution that is guaranteed to converge to the exact solution as the dimension of the Krylov subspace increases.
+
+Overall, the use of Krylov subspaces in the GMRES method allows for an efficient and robust algorithm for solving linear systems of equations.
+
+\subsection{Arnoldi's Method}
+The basic idea behind Arnoldi's method is to iteratively construct a sequence of orthonormal vectors, called the Arnoldi basis, that span a Krylov subspace that approximates the eigenspace of the matrix. The method starts with an initial vector $\bm v$ and applies the matrix $A$ to it repeatedly to generate a sequence of vectors:
+\[
+\bm v,\ A\bm v,\ A^2\bm v,\ A^3\bm v,\ \dots
+\]
+The vectors in this sequence are then orthonormalized using the Gram--Schmidt process, and the resulting orthonormal vectors form the Arnoldi basis of the Krylov subspace.
+
+Arnoldi's method can be used to compute a few of the dominant eigenvalues and eigenvectors of the matrix $A$, or to compute all the eigenvalues and eigenvectors in a specified region of the complex plane. It is particularly useful for large, sparse matrices, as it avoids the need to compute matrix--matrix multiplications and can be implemented efficiently using sparse matrix techniques.
+
+\subsubsection{Basic Algorithm}
+\begin{algorithm}[H]
+\caption{Arnoldi's Method}
+\begin{algorithmic}[1]
+\State Choose a vector $v_1$ such that $\|v_1\|_2 = 1$
+\For{$j = 1, 2, \dots, m$}
+  \State Compute $h_{ij} = (Av_j, v_i)$ for $i = 1, 2, \dots, j$
+  \State Compute $w_j := Av_j - \sum_{i=1}^{j} h_{ij} v_i$
+  \State $h_{j+1,j} = \|w_j\|_2$
+  \If{$h_{j+1,j} = 0$} \textbf{stop} \EndIf
+  \State $v_{j+1} = w_j / h_{j+1,j}$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+At each step, the algorithm multiplies the previous Arnoldi vector $v_j$ by $A$ and then orthonormalizes the resulting vector $w_j$ against all previous $v_i$'s by a standard Gram--Schmidt procedure. It will stop if the vector $w_j$ computed in line~4 vanishes.
+
+\subsubsection{Practical Implementation}
+In the previous description of the Arnoldi process, exact arithmetic was assumed, mainly for simplicity. In practical implementations, using the Modified Gram--Schmidt method is more accurate in case of round-off.
+
+\begin{algorithm}[H]
+\caption{Arnoldi--Modified Gram--Schmidt}
+\begin{algorithmic}[1]
+\State Choose a vector $v_1$ of norm 1
+\For{$j = 1, 2, \dots, m$}
+  \State Compute $w_j := Av_j$
+  \For{$i = 1, \dots, j$}
+    \State $h_{ij} = (w_j, v_i)$
+    \State $w_j := w_j - h_{ij} v_i$
+  \EndFor
+  \State $h_{j+1,j} = \|w_j\|_2$. \textbf{if} $h_{j+1,j} = 0$ \textbf{stop}
+  \State $v_{j+1} = w_j / h_{j+1,j}$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Basic GMRES Algorithm}
+Let $\mathcal{K}_m$ be the order-$m$ Krylov subspace generated by $A$ and $\bm b$. Instead of solving the system $A\bm x = \bm b$ directly, GMRES uses least squares to find $\bm x_m \in \mathcal{K}_m$ that minimizes the residual $r_m = \|\bm b - A\bm x_m\|_2$. The algorithm terminates when this residual is smaller than some tolerance or threshold.
+
+The GMRES algorithm uses the Arnoldi method for numerical stability. The Arnoldi iteration produces $H_m$, an $(m+1)\times m$ upper Hessenberg matrix, and $Q_m$, a matrix whose columns make up an orthonormal basis of $\mathcal{K}_m(A, \bm b)$, such that $AQ_m = Q_{m+1}H_m$. The GMRES algorithm finds the vector $\bm x_m$ which minimizes the norm $\|\bm b - A\bm x_m\|_2$, where $\bm x_m = Q_m\bm y_m + \bm x_0$ for some $\bm y_m \in \R^m$. Since the columns of $Q_m$ are orthonormal, the residual can be equivalently computed as:
+\begin{equation}\label{eq:residual}
+\|\bm b - A\bm x_m\|_2 = \|Q_{m+1}(\beta\bm e_1 - H_m\bm y_m)\|_2 = \|H_m\bm y_m - \beta\bm e_1\|_2.
+\end{equation}
+Here $\bm e_1$ is the vector $[1, 0, \dots, 0]^{\mathsf T}$ of length $m+1$ and $\beta = \|\bm b - A\bm x_0\|_2$, where $\bm x_0$ is an initial guess of the solution. Thus, to minimize $\|\bm b - A\bm x_m\|_2$, the right side of \eqref{eq:residual} can be minimized, and $\bm x_m$ can be computed as $\bm x_m = Q_m\bm y_m + \bm x_0$.
+
+\subsection{Pseudocode}
+\begin{algorithm}[H]
+\caption{The GMRES Algorithm}
+\begin{algorithmic}[1]
+\Procedure{GMRES}{$A, \bm b, \bm x_0, k, \mathtt{tol}$}
+  \State $Q \gets \operatorname{empty}(\operatorname{size}(\bm b), k+1)$
+  \State $H \gets \operatorname{zeros}(k+1, k)$
+  \State $r_0 \gets \bm b - A(\bm x_0)$
+  \State $Q_{:,0} = r_0 / \|r_0\|_2$
+  \For{$j = 0 \dots k-1$}
+    \State $Q_{:,j+1} \gets A(Q_{:,j})$
+    \For{$i = 0 \dots j$}
+      \State $H_{i,j} \gets Q_{:,i}^{\mathsf T} Q_{:,j+1}$
+      \State $Q_{:,j+1} \gets Q_{:,j+1} - H_{i,j} Q_{:,i}$
+    \EndFor
+    \State $H_{j+1,j} \gets \|Q_{:,j+1}\|_2$
+    \If{$|H_{j+1,j}| > \mathtt{tol}$}
+      \State $Q_{:,j+1} \gets Q_{:,j+1} / H_{j+1,j}$
+    \EndIf
+    \State $\bm y \gets$ least squares solution to $\|H_{:j+2,:j+1}\bm x - \beta\bm e_1\|_2$
+    \State $\mathtt{res} \gets \|H_{:j+2,:j+1}\bm y - \beta\bm e_1\|_2$
+    \If{$\mathtt{res} < \mathtt{tol}$}
+      \State \Return $Q_{:,:j+1}\bm y + \bm x_0$, $\mathtt{res}$
+    \EndIf
+  \EndFor
+  \State \Return $Q_{:,:j+1}\bm y + \bm x_0$, $\mathtt{res}$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Implementation}
+\begin{lstlisting}
+def gmres(A, b, x0, max_iter=1000, tol=1e-10):
+    k = max_iter
+
+    # Initialize matrices Q and H
+    Q = np.empty((len(b), k+1))
+    H = np.zeros((k+1, k))
+
+    # Calculate the initial residual vector r0 = b - A(x0)
+    r0 = b - A.dot(x0)
+    beta = np.linalg.norm(r0)
+    Q[:, 0] = r0 / beta
+
+    # Initialize the first standard basis vector e1 of length k+1
+    e1 = np.zeros(k+1)
+    e1[0] = 1
+
+    # Perform the Arnoldi iteration
+    for j in range(k):
+        Q[:, j+1] = A.dot(Q[:, j])
+
+        # Update H
+        for i in range(j+1):
+            H[i, j] = Q[:, i].T.dot(Q[:, j+1])
+            Q[:, j+1] -= H[i, j] * Q[:, i]
+
+        H[j+1, j] = np.linalg.norm(Q[:, j+1])
+
+        # Avoid dividing by zero
+        if H[j+1, j] > tol:
+            Q[:, j+1] /= (H[j+1, j] + 1e-13)
+
+    # Solve the least squares problem to find y
+    y = np.linalg.lstsq(H[:j+2, :j+1], beta*e1, rcond=None)[0]
+    x = Q[:, :j+1].dot(y) + x0
+    res = np.linalg.norm(A @ x - b)
+
+    if res < tol:
+        return x, res
+
+    return x, res
+\end{lstlisting}
+
+\subsection{Error Analysis}
+I implemented the above-mentioned pseudocode in Python 3.9 and computed the relative error of the solution $\bm x$ with respect to SciPy's implementation of GMRES for randomly generated square matrices with sizes $n = 10, 50, 100, 250, 500, 1000$. I chose $\bm x_0 = [0\ 0\ 0\ \dots\ 0]^{\mathsf T}$ for fairly consistent results. The results are as follows:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rr}
+\toprule
+$n$ & relative error in $\bm x$ \\
+\midrule
+10 & $1.58246\times10^{-12}$ \\
+50 & $2.74687\times10^{-13}$ \\
+100 & $5.21597\times10^{-13}$ \\
+250 & $1.44335\times10^{-12}$ \\
+500 & $1.37188\times10^{-12}$ \\
+1000 & $7.80949\times10^{-13}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The errors are of the order $10^{-13}$ to $10^{-12}$, which is fairly close to SciPy's implementation.
+
+\section{Conjugate Gradient}
+The conjugate gradient (CG) algorithm is an iterative method for solving a system of linear equations, specifically a system of the form $A\bm x = \bm b$, where $A$ is a symmetric, positive definite matrix. It is an efficient algorithm for solving large, sparse systems of linear equations that arise in many scientific and engineering applications.
+
+\subsection{Basic Algorithm}
+The CG algorithm works by iteratively improving an approximation to the solution $\bm x$ of the system $A\bm x = \bm b$. At each iteration, it calculates the residual $\bm r$, which is the difference between the right-hand side of the equation $\bm b$ and the current approximation to the solution $A\bm x$. It then computes the search direction $\bm p$, which is a direction that reduces the residual in the least-squares sense. The algorithm then takes a step in the search direction and updates the current approximation to the solution. This process is repeated until the residual is small enough, at which point the algorithm terminates.
+
+The key property that makes the CG algorithm efficient is that the search direction $\bm p$ at each iteration is chosen to be conjugate to the search directions at all previous iterations. This ensures that the algorithm converges quickly and requires fewer iterations to reach a solution.
+
+\subsection{Pseudocode}
+\begin{algorithm}[H]
+\caption{The Conjugate Gradient Algorithm}
+\begin{algorithmic}[1]
+\State Compute $r_0 := b - Ax_0$, $p_0 := r_0$
+\For{$j = 0, 1, \dots$, until convergence}
+  \State $\alpha_j := (r_j, r_j) / (Ap_j, p_j)$
+  \State $x_{j+1} := x_j + \alpha_j p_j$
+  \State $r_{j+1} := r_j - \alpha_j A p_j$
+  \State $\beta_j := (r_{j+1}, r_{j+1}) / (r_j, r_j)$
+  \State $p_{j+1} := r_{j+1} + \beta_j p_j$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Implementation}
+\begin{lstlisting}
+def conjugate_gradient(A, b, x, tol=1e-10, max_iter=1000):
+    r = b - A @ x
+    p = r
+    prev_norm = r.T @ r
+    for _ in range(max_iter):
+        Ap = A @ p
+        alpha = prev_norm / (p.T @ Ap)
+        x += alpha * p
+        r -= alpha * Ap
+        norm = r.T @ r
+        if np.sqrt(norm) < tol:
+            break
+        p = r + (norm / prev_norm) * p
+        prev_norm = norm
+
+    return x
+\end{lstlisting}
+
+\subsection{Error Analysis}
+I implemented the above-mentioned pseudocode in Python 3.9 and computed the relative error of the solution $\bm x$ with respect to SciPy's implementation of GMRES for randomly generated square matrices with sizes $n = 10, 50, 100, 250, 500, 1000$. I chose $\bm x_0 = [1\ 1\ 1\ \dots\ 1]^{\mathsf T}$ for fairly consistent results. The results are as follows:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rr}
+\toprule
+$n$ & relative error in $\bm x$ \\
+\midrule
+10 & $4.62623\times10^{-11}$ \\
+50 & $4.84575\times10^{-11}$ \\
+100 & $6.23181\times10^{-11}$ \\
+250 & $2.07756\times10^{-11}$ \\
+500 & $3.69937\times10^{-11}$ \\
+1000 & $2.17015\times10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The errors are of the order $10^{-11}$ to $10^{-10}$, which is fairly close to SciPy's implementation.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}
+\item Y.~Saad. \emph{Iterative Methods for Sparse Linear Systems}, 2nd edition. SIAM, 2003.
+\item ACME. \href{https://acme.byu.edu/00000179-aa18-d402-af7f-abf806ac0001/gmres2020-pdf}{GMRES}.
+\item Wikipedia. \href{https://en.wikipedia.org/wiki/Generalized_minimal_residual_method}{Generalized minimal residual method}.
+\item Wikipedia. \href{https://en.wikipedia.org/wiki/Conjugate_gradient_method}{Conjugate gradient method}.
+\item Several Stack Overflow answers.
+\end{enumerate}
+
+\end{document}

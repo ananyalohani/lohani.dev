@@ -35,3 +35,11 @@ yarn-error.log*
 .vercel
 
 todo.md
+# latex
+reports/**/*.aux
+reports/**/*.log
+reports/**/*.fls
+reports/**/*.fdb_latexmk
+reports/**/*.toc
+reports/**/*.out
+reports/**/*.pdf
