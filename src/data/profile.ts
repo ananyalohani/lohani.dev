@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Ananya Lohani',
-  email: 'work@lohani.dev',
+  email: 'ananyalhn@gmail.com',
   // Set to a file in /public (e.g. '/cv.pdf') to show the CV link.
   cv: null as string | null,
   links: [
