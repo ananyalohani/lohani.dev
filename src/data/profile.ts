@@ -57,13 +57,6 @@ export const experience: Experience[] = [
       'Automated reporting and payments: 200+ hours of manual work saved weekly and 200k+ transactions processed.',
     ],
   },
-  {
-    org: 'IIIT Delhi',
-    role: 'Head Teaching Assistant, Foundations of Computer Security',
-    period: 'Aug 2022 – Dec 2022',
-    location: 'New Delhi',
-    points: ['Supported 200+ students and coordinated a team of 9 TAs.'],
-  },
 ];
 
 export const internships: Experience[] = [
@@ -77,6 +70,13 @@ export const internships: Experience[] = [
       'Created API endpoints in NestJS to add new functionality.',
       'Built Pabio Lounge V3, an internal platform used to manage sales and after-sales pipelines, using Remix.',
     ],
+  },
+  {
+    org: 'IIIT Delhi',
+    role: 'Head Teaching Assistant, Foundations of Computer Security',
+    period: 'Aug 2022 – Dec 2022',
+    location: 'New Delhi',
+    points: ['Supported 200+ students and coordinated a team of 9 TAs.'],
   },
   {
     org: 'Edgio',
