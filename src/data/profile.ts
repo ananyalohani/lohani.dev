@@ -80,7 +80,7 @@ export type Project = {
   title: string;
   description: string;
   image: string;
-  href: string;
+  href?: string;
   tags: string[];
 };
 
@@ -96,7 +96,6 @@ export const projects: Project[] = [
     title: 'Retcon',
     description: 'Landing page for Retcon, a decentralized ecosystem for creating and trading in-game assets using generative ML.',
     image: '/images/projects/retcon.png',
-    href: 'https://ret-con.tech',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
@@ -124,7 +123,6 @@ export const projects: Project[] = [
     title: 'Tiiime',
     description: 'Prototype of a crowdsourced time-management app for IIIT Delhi students.',
     image: '/images/projects/tiiime.png',
-    href: 'https://ananya.li/tiiime',
     tags: ['Figma', 'UI/UX', 'Prototyping'],
   },
   {
@@ -169,6 +167,7 @@ export type AcademicProject = {
   context: string;
   year: string;
   summary: string;
+  tags: string[];
   links: { label: string; href: string }[];
 };
 
@@ -179,6 +178,7 @@ export const academicProjects: AcademicProject[] = [
     year: '2022',
     summary:
       'Identified behavioural and physiological measures of mood (sleep, activity, music, screen time), built a web prototype collecting them from Google Fit and Last.fm, and proposed logistic regression to forecast PHQ-8 scores. Poster at RIISE 2022.',
+    tags: ['Literature review', 'Google Fit API', 'Last.fm API', 'Logistic regression'],
     links: [
       { label: 'Poster', href: 'https://drive.google.com/file/d/1dpc6xvu9pWx2g6SkjJPHWXYdZRQo_RkJ/view' },
     ],
@@ -189,6 +189,7 @@ export const academicProjects: AcademicProject[] = [
     year: '2022',
     summary:
       'Compared Ridge, Random Forest, SVR and LSTM models for hourly PM2.5 forecasting on multivariate pollution and weather series; ensemble stacking reached 39.7 RMSE, about 43% better than baseline.',
+    tags: ['Time series', 'Feature engineering', 'LSTM', 'Ensemble stacking'],
     links: [
       { label: 'Report', href: 'https://drive.google.com/file/d/1ZByeB1y5Ab5REFXQ-7PCvaUmCrzMNnbm/view' },
     ],
@@ -199,6 +200,7 @@ export const academicProjects: AcademicProject[] = [
     year: '2022',
     summary:
       'Implemented GMRES and Conjugate Gradient in NumPy using Krylov subspace and Arnoldi methods for large sparse systems, matching SciPy to a relative error of 1e-12 to 1e-10.',
+    tags: ['Python', 'NumPy', 'Krylov subspace methods', 'Numerical linear algebra'],
     links: [
       { label: 'Report', href: '/reports/gmres-conjugate-gradient.pdf' },
       { label: 'Code', href: 'https://github.com/ananyalohani/gmres-and-conjugate-gradient' },

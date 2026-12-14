@@ -16,6 +16,7 @@ export default function Projects() {
         {academicProjects.map((p) => (
           <Entry key={p.title} date={p.year} title={p.title} meta={p.context}>
             <p>{p.summary}</p>
+            <p className='mt-2 text-sm text-muted'>{p.tags.join(' · ')}</p>
             <p className='mt-2 flex gap-4 text-sm'>
               {p.links.map((l) => (
                 <a key={l.href} href={l.href} target='_blank' rel='noopener' className='link'>
