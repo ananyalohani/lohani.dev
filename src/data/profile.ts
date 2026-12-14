@@ -137,7 +137,6 @@ export const academicProjects: AcademicProject[] = [
     summary:
       'Identified behavioural and physiological measures of mood (sleep, activity, music, screen time), built a web prototype collecting them from Google Fit and Last.fm, and proposed logistic regression to forecast PHQ-8 scores. Poster at RIISE 2022.',
     links: [
-      { label: 'Report', href: 'https://drive.google.com/file/d/1R-cy_Sl_TQ7bWWqTpWeheVaxFjCRYQ6o/view' },
       { label: 'Poster', href: 'https://drive.google.com/file/d/1dpc6xvu9pWx2g6SkjJPHWXYdZRQo_RkJ/view' },
     ],
   },
