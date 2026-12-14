@@ -120,3 +120,45 @@ export const projects: Project[] = [
     tags: ['React', 'Firebase'],
   },
 ];
+
+export type AcademicProject = {
+  title: string;
+  context: string;
+  year: string;
+  summary: string;
+  links: { label: string; href: string }[];
+};
+
+export const academicProjects: AcademicProject[] = [
+  {
+    title: 'Mood prediction from lifestyle data',
+    context: 'B.Tech project, advised by Dr. Pankaj Jalote',
+    year: '2022',
+    summary:
+      'Identified behavioural and physiological measures of mood (sleep, activity, music, screen time), built a web prototype collecting them from Google Fit and Last.fm, and proposed logistic regression to forecast PHQ-8 scores. Poster at RIISE 2022.',
+    links: [
+      { label: 'Report', href: 'https://drive.google.com/file/d/1R-cy_Sl_TQ7bWWqTpWeheVaxFjCRYQ6o/view' },
+      { label: 'Poster', href: 'https://drive.google.com/file/d/1dpc6xvu9pWx2g6SkjJPHWXYdZRQo_RkJ/view' },
+    ],
+  },
+  {
+    title: 'PM2.5 air-pollution forecasting',
+    context: 'Machine Learning course project, Dr. Saket Anand',
+    year: '2022',
+    summary:
+      'Compared Ridge, Random Forest, SVR and LSTM models for hourly PM2.5 forecasting on multivariate pollution and weather series; ensemble stacking reached 39.7 RMSE, about 43% better than baseline.',
+    links: [
+      { label: 'Report', href: 'https://drive.google.com/file/d/1ZByeB1y5Ab5REFXQ-7PCvaUmCrzMNnbm/view' },
+    ],
+  },
+  {
+    title: 'GMRES and Conjugate Gradient solvers',
+    context: 'Scientific Computing course project, Dr. Kaushik Kalyanaraman',
+    year: '2022',
+    summary:
+      'Implemented GMRES and Conjugate Gradient in NumPy using Krylov subspace and Arnoldi methods for large sparse systems, matching SciPy to a relative error of 1e-12 to 1e-10.',
+    links: [
+      { label: 'Report', href: 'https://drive.google.com/file/d/1i28TxHWYI1pCjel9UHjGlMHofWSOr6ZT/view' },
+    ],
+  },
+];
