@@ -49,7 +49,7 @@ export const earlier: { org: string; role: string; years: string }[] = [
   { org: 'Pabio', role: 'Full-stack Intern', years: '2022' },
   { org: 'IIIT Delhi', role: 'Head TA, Foundations of Computer Security', years: '2022' },
   { org: 'Edgio', role: 'Software Engineer', years: '2022' },
-  { org: 'Studyverse', role: 'Frontend Engineer, freelance', years: '2022' },
+  { org: 'Studyverse', role: 'Frontend Engineer, contract', years: '2022' },
   { org: 'Tweek Labs', role: 'Frontend Engineer', years: '2021–22' },
   { org: 'Microsoft Engage', role: 'Mentee', years: '2021' },
 ];
