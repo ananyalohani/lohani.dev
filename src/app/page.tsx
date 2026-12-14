@@ -33,7 +33,11 @@ export default function Home() {
         />
         <div>
           <h1 className='font-serif text-3xl tracking-tight sm:text-4xl'>Ananya Lohani</h1>
-          <p className='text-muted'>MSc AI student at TU Delft</p>
+          <p className='text-muted'>
+            <a href='https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology' target='_blank' rel='noopener' className='link'>MSc AI</a>{' '}
+            student at{' '}
+            <a href='https://www.tudelft.nl/en/' target='_blank' rel='noopener' className='link'>TU Delft</a>
+          </p>
         </div>
       </header>
 
