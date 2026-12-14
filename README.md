@@ -1,34 +1,23 @@
 # lohani.dev
 
-The latest (third) edition of my personal/portfolio website.
+The fourth edition of my personal website: a research-focused profile, side projects and writing.
 
-## Technologies Used
+## Stack
 
-- [Next.js](https://nextjs.org)
-- [React](https://reactjs.org)
-- [TailwindCSS](https://tailwindcss.com)
-- [twin.macro](https://github.com/ben-rogerson/twin.macro)
-- [mdx-bundler](https://github.com/kentcdodds/mdx-bundler)
+- [Next.js](https://nextjs.org) (App Router, static generation)
+- [Tailwind CSS](https://tailwindcss.com) v4
+- MDX posts in `content/posts`, rendered with `next-mdx-remote` and `rehype-pretty-code`
 
-## Getting Started
+Profile content (research, experience, education, projects) lives in `src/data/profile.ts`.
 
-Clone this repository and install [pnpm](https://pnpm.io/).
+## Getting started
 
 ```bash
-  # install pnpm
-  npm i -g pnpm
-
-  # rename .env.example to .env
-  mv .env.example .env
-
-  # install dependencies using pnpm
-  pnpm i
-
-  # start the dev server
-  pnpm dev
+pnpm install
+pnpm dev
 ```
 
-## Older Versions
+## Older versions
 
 - [v2.lohani.dev](https://v2.lohani.dev) - [GitHub](https://github.com/ananyalohani/v2.lohani.dev) (Jan 2021)
 - [v1.lohani.dev](https://v1.lohani.dev) - [GitHub](https://github.com/ananyalohani/v1.lohani.dev) (October 2020)

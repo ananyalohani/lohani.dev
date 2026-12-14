@@ -1,28 +1,19 @@
-import React, { ReactElement } from 'react';
-import Container from '~/components/Container';
+import { profile } from '@/data/profile';
 
-export default function Footer(): ReactElement {
-  const Link = ({
-    href,
-    children,
-  }: {
-    href: string;
-    children: React.ReactNode;
-  }) => (
-    <a href={href} target='_blank' className='alt-link' rel='noopener'>
-      {children}
-    </a>
-  );
-
+export default function Footer() {
   return (
-    <footer className='border-t bg-sky-200 border-sky-300 bg-opacity-70'>
-      <Container className='flex flex-row items-center justify-between py-5 text-sm text-gray-700 sm:text-base'>
-        <div>
-          Built with <Link href='https://nextjs.org'>Next.js</Link> and{' '}
-          <Link href='https://tailwindcss.com'>Tailwind</Link>
-        </div>
-        <div>&copy; Ananya Lohani 2021 &ndash; Present</div>
-      </Container>
+    <footer className='mx-auto mt-20 w-full max-w-2xl border-t border-rule px-6 py-8 text-sm text-muted'>
+      <div className='flex flex-wrap justify-between gap-3'>
+        <span>© {new Date().getFullYear()} Ananya Lohani · Delft</span>
+        <span className='flex gap-4'>
+          <a href={`mailto:${profile.email}`} className='hover:text-ink'>Email</a>
+          {profile.links.map((l) => (
+            <a key={l.href} href={l.href} className='hover:text-ink' target='_blank' rel='noopener'>
+              {l.label}
+            </a>
+          ))}
+        </span>
+      </div>
     </footer>
   );
 }

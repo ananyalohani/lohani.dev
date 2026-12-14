@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --color-paper: #faf8f4;
+  --color-ink: #1c1b19;
+  --color-muted: #6b675f;
+  --color-rule: #e6e1d8;
+  --color-accent: #2f6f6a;
+  --color-accent-soft: #e3efed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #151513;
+    --color-ink: #ecebe6;
+    --color-muted: #9c988f;
+    --color-rule: #2c2b28;
+    --color-accent: #7cc3bb;
+    --color-accent-soft: #1f2e2c;
+  }
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+a.link:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.prose pre {
+  border: 1px solid var(--color-rule);
+}
+.prose figure[data-rehype-pretty-code-figure] pre {
+  background-color: #1e1e1e !important;
+}
