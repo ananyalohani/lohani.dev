@@ -120,7 +120,7 @@ export const internships: Experience[] = [
     points: [
       'Selected for Microsoft Engage, a mentorship program organized by Microsoft.',
       'Designed and developed a fully featured Microsoft Teams clone with video calls, group chat, authentication, network quality indicators and background filters.',
-      'Supported 25+ participants exchanging media via a Twilio SFU.',
+      'Equipped to handle 25+ participants exchanging media via a Twilio SFU.',
     ],
   },
 ];
