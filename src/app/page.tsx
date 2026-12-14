@@ -37,11 +37,18 @@ export default function Home() {
         </div>
       </header>
 
-      <p className='mt-10 text-lg leading-relaxed'>
-        I work on <strong className='font-semibold'>machine translation and speech for low-resource languages</strong>,
-        and I&rsquo;m looking for a{' '}
-        <strong className='font-semibold'>Master&rsquo;s thesis internship in AI research</strong>.
-      </p>
+      <div className='mt-10 space-y-4 leading-relaxed'>
+        <p className='text-lg'>
+          I&rsquo;ve worked on <strong className='font-semibold'>machine translation and speech for low-resource languages</strong>,
+          and I&rsquo;m interested in research on <strong className='font-semibold'>inclusive speech</strong>. I&rsquo;m looking for a{' '}
+          <strong className='font-semibold'>Master&rsquo;s thesis internship in AI research</strong>.
+        </p>
+        <p className='text-muted'>
+          Before my MSc, I spent three years as a full-time software engineer across frontend, backend and DevOps, and then
+          moved into AI engineering at Karya. I have a bad habit of not being able to sit still, so during my bachelor&rsquo;s
+          I also worked part-time for several startups.
+        </p>
+      </div>
       <div className='mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm'>
         <a href={`mailto:${profile.email}`} className='rounded-full bg-ink px-4 py-1.5 text-paper hover:opacity-85'>
           Get in touch
