@@ -37,3 +37,7 @@ export function formatDate(date: string) {
     day: 'numeric',
   });
 }
+
+export function formatMonth(date: string) {
+  return new Date(date).toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
+}

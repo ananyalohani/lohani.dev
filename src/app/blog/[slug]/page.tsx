@@ -29,9 +29,9 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article>
-      <p className='text-sm text-muted'>{formatDate(post.meta.publishedAt)}</p>
-      <h1 className='mt-2 font-serif text-4xl leading-tight tracking-tight'>{post.meta.title}</h1>
-      <div className='prose prose-neutral mt-10 max-w-none dark:prose-invert prose-headings:font-serif prose-headings:font-normal prose-a:text-accent prose-img:rounded-lg prose-code:before:content-none prose-code:after:content-none'>
+      <p className='font-mono text-xs text-muted'>{formatDate(post.meta.publishedAt)}</p>
+      <h1 className='mt-2 text-2xl font-semibold leading-snug tracking-tight'>{post.meta.title}</h1>
+      <div className='prose prose-neutral mt-10 max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-lg prose-h3:text-base prose-a:text-accent prose-img:rounded-lg prose-code:before:content-none prose-code:after:content-none'>
         <MDXRemote
           source={post.content}
           options={{
