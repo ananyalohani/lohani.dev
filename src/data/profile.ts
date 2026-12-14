@@ -179,7 +179,7 @@ export const academicProjects: AcademicProject[] = [
     year: '2022',
     summary:
       'Identified behavioural and physiological measures of mood (sleep, activity, music, screen time), built a web prototype collecting them from Google Fit and Last.fm, and proposed logistic regression to forecast PHQ-8 scores. Poster at RIISE 2022.',
-    tags: ['Literature review', 'Google Fit API', 'Last.fm API', 'Logistic regression'],
+    tags: ['Longitudinal analysis', 'Third-party API integrations', 'Python', 'Logistic regression'],
     links: [
       { label: 'Poster', href: 'https://drive.google.com/file/d/1dpc6xvu9pWx2g6SkjJPHWXYdZRQo_RkJ/view' },
     ],
