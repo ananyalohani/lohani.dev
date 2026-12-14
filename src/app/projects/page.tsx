@@ -1,15 +1,13 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { academicProjects, projects } from '@/data/profile';
-import BackLink from '@/components/BackLink';
 
 export const metadata: Metadata = { title: 'Side projects' };
 
 export default function Projects() {
   return (
     <>
-      <BackLink />
-      <h1 className='mt-6 font-serif text-4xl tracking-tight'>Side projects</h1>
+      <h1 className='font-serif text-4xl tracking-tight'>Side projects</h1>
       <p className='mt-3 text-muted'>Course projects and things I built while learning, mostly during my undergrad at IIIT Delhi.</p>
 
       <h2 className='mt-12 mb-5 text-xs font-semibold tracking-[0.18em] text-muted uppercase'>Academic</h2>

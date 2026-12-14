@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { formatDate, getPosts } from '@/lib/posts';
-import BackLink from '@/components/BackLink';
 
 export const metadata: Metadata = { title: 'Writing' };
 
@@ -9,8 +8,8 @@ export default function Blog() {
   const posts = getPosts();
   return (
     <>
-      <BackLink />
-      <h1 className='mt-6 font-serif text-4xl tracking-tight'>Writing</h1>
+      <h1 className='font-serif text-4xl tracking-tight'>Writing</h1>
+      <p className='mt-3 text-muted'>No AI was used to write these posts.</p>
       <ul className='mt-10 space-y-8'>
         {posts.map((p) => (
           <li key={p.slug}>

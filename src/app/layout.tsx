@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Footer from '@/components/Footer';
+import Nav from '@/components/Nav';
 const TAGLINE =
   'MSc AI student at TU Delft working on machine translation and speech for low-resource languages.';
 import './globals.css';
@@ -21,7 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang='en'>
       <body className='flex min-h-screen flex-col font-sans leading-relaxed'>
-        <main className='mx-auto w-full max-w-2xl flex-1 px-6 pt-16 sm:pt-24'>{children}</main>
+        <Nav />
+        <main className='mx-auto w-full max-w-2xl flex-1 px-6 pt-12 sm:pt-16'>{children}</main>
         <Footer />
       </body>
     </html>

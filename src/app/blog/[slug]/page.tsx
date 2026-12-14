@@ -4,7 +4,6 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import rehypePrettyCode from 'rehype-pretty-code';
 import remarkGfm from 'remark-gfm';
 import { formatDate, getPost, getPosts } from '@/lib/posts';
-import BackLink from '@/components/BackLink';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,8 +29,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article>
-      <BackLink href='/blog' label='Writing' />
-      <p className='mt-6 text-sm text-muted'>{formatDate(post.meta.publishedAt)}</p>
+      <p className='text-sm text-muted'>{formatDate(post.meta.publishedAt)}</p>
       <h1 className='mt-2 font-serif text-4xl leading-tight tracking-tight'>{post.meta.title}</h1>
       <div className='prose prose-neutral mt-10 max-w-none dark:prose-invert prose-headings:font-serif prose-headings:font-normal prose-a:text-accent prose-img:rounded-lg prose-code:before:content-none prose-code:after:content-none'>
         <MDXRemote
