@@ -13,9 +13,13 @@ export const metadata: Metadata = {
     title: 'Ananya Lohani',
     description: TAGLINE,
     url: 'https://lohani.dev',
-    images: ['/images/ananya-seo.png'],
+    images: [{ url: '/images/og.png', width: 1200, height: 630, alt: 'Ananya Lohani' }],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: ['/images/og.png'] },
+  icons: {
+    icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.png', type: 'image/png', sizes: '192x192' }],
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
