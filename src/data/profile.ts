@@ -22,7 +22,7 @@ export const work: Role[] = [
     role: 'AI Engineer',
     years: '2026',
     points: [
-      'Fine-tuned 7 translation models (NLLB, IndicTrans2, Gemma-3; full, LoRA, QLoRA) for Dehwali Bhili, a tribal language no MT system supports. Beat the AI4Bharat baseline by +30.7% BLEU with a model 3× smaller.',
+      'Fine-tuned 7 translation models (NLLB, IndicTrans2, Gemma-3; full, LoRA, QLoRA) for Dehwali Bhili, an unsupported tribal language. Beat the AI4Bharat baseline by +30.7% BLEU with a model 3× smaller than the 4B alternative.',
       'Evaluated a government voice-to-voice assistant for Bhili-speaking farmers, stage by stage: 37% fewer ASR errors, usable answers up from 1 in 20 to 14 in 20.',
       'Built a model evaluation platform over 18M audio clips in 15+ languages.',
     ],
@@ -38,7 +38,7 @@ export const work: Role[] = [
   {
     org: 'Karya',
     role: 'Software Engineer',
-    years: '2023–26',
+    years: '2023–24, 2025–26',
     points: [
       'LLM-based ticket triage and translation, and a support API for 80,000+ users in 15 Indian languages.',
     ],

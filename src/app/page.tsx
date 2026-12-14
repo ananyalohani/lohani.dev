@@ -11,7 +11,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 
 function Row({ years, children }: { years: string; children: React.ReactNode }) {
   return (
-    <li className='grid gap-1 sm:grid-cols-[5rem_1fr] sm:gap-6'>
+    <li className='grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-6'>
       <span className='font-mono text-sm text-muted sm:pt-0.5'>{years}</span>
       <div>{children}</div>
     </li>
