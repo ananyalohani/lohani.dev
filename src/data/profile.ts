@@ -54,18 +54,26 @@ export const earlier: { org: string; role: string; years: string }[] = [
   { org: 'Microsoft Engage', role: 'Mentee', years: '2021' },
 ];
 
-export const education = [
+export type NotePart = string | { text: string; href: string };
+
+export const education: { school: string; degree: string; years: string; note: NotePart[] }[] = [
   {
     school: 'TU Delft',
     degree: 'MSc Data Science & AI Technology',
     years: '2026–',
-    note: '',
+    note: [
+      'Specializing in ',
+      { text: 'Advanced ML', href: 'https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology/programme/themes/advanced-machine-learning' },
+      ' and ',
+      { text: 'Language & Speech Technology', href: 'https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology/programme/themes/language-and-speech-technology' },
+      '.',
+    ],
   },
   {
     school: 'IIIT Delhi',
     degree: 'B.Tech Computer Science & Engineering',
     years: '2019–23',
-    note: '9.32/10, top 10%. Dean’s List Award for Academic Excellence, 2020–21 and 2021–22.',
+    note: ['9.32/10, top 10%. Dean’s List Award for Academic Excellence, 2020–21 and 2021–22.'],
   },
 ];
 export type Project = {
@@ -85,6 +93,13 @@ export const projects: Project[] = [
     tags: ['Next.js', 'Express', 'MongoDB', 'Twilio'],
   },
   {
+    title: 'Retcon',
+    description: 'Landing page for Retcon, a decentralized ecosystem for creating and trading in-game assets using generative ML.',
+    image: '/images/projects/retcon.png',
+    href: 'https://ret-con.tech',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
     title: 'Pixell',
     description: 'Pixel-art NFT marketplace on Ethereum supporting creation, minting and trading.',
     image: '/images/projects/pixell.png',
@@ -97,6 +112,34 @@ export const projects: Project[] = [
     image: '/images/projects/ecstacy.jpeg',
     href: 'https://github.com/ecstacy-fcs/client',
     tags: ['Next.js', 'Express', 'Prisma'],
+  },
+  {
+    title: 'Byld, IIIT Delhi',
+    description: 'The official website of Byld, the software development club of IIIT Delhi.',
+    image: '/images/projects/byld-iiitd.png',
+    href: 'https://github.com/IIIT-Delhi/byld.iiitd.edu.in',
+    tags: ['SvelteKit', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    title: 'Tiiime',
+    description: 'Prototype of a crowdsourced time-management app for IIIT Delhi students.',
+    image: '/images/projects/tiiime.png',
+    href: 'https://ananya.li/tiiime',
+    tags: ['Figma', 'UI/UX', 'Prototyping'],
+  },
+  {
+    title: 'Mausam',
+    description: 'Single-page weather app showing a six-day forecast from the Metaweather API.',
+    image: '/images/projects/mausam.png',
+    href: 'https://github.com/ananyalohani/mausam',
+    tags: ['React', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    title: 'Color Switch',
+    description: 'Desktop clone of the mobile game Color Switch, built with object-oriented and event-driven programming.',
+    image: '/images/projects/color-switch.png',
+    href: 'https://github.com/ananyalohani/color-switch-java',
+    tags: ['Java', 'JavaFX'],
   },
   {
     title: 'lohanish',
