@@ -159,6 +159,7 @@ export const academicProjects: AcademicProject[] = [
       'Implemented GMRES and Conjugate Gradient in NumPy using Krylov subspace and Arnoldi methods for large sparse systems, matching SciPy to a relative error of 1e-12 to 1e-10.',
     links: [
       { label: 'Report', href: 'https://drive.google.com/file/d/1i28TxHWYI1pCjel9UHjGlMHofWSOr6ZT/view' },
+      { label: 'Code', href: 'https://github.com/ananyalohani/gmres-and-conjugate-gradient' },
     ],
   },
 ];
