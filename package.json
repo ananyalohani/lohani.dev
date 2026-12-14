@@ -1,57 +1,35 @@
 {
-  "name": "starter",
-  "version": "0.1.0",
+  "name": "lohani.dev",
+  "version": "4.0.0",
   "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@babel/core": ">=7.0.0 <8.0.0",
-    "@prisma/client": "^2.30.3",
-    "@tailwindcss/forms": "^0.3.4",
-    "@tailwindcss/typography": "^0.4.1",
-    "esbuild": "^0.12.29",
-    "focus-trap-react": "^8.9.0",
     "gray-matter": "^4.0.3",
-    "mdx-bundler": "^6.0.3",
-    "next": "10.2.3",
-    "next-seo": "^4.28.1",
-    "next-use-posthog": "^1.16.1",
-    "pnpm": "^6.24.4",
-    "postcss-flexbugs-fixes": "^5.0.2",
-    "postcss-preset-env": "^6.7.0",
-    "prop-types": "^15.7.2",
-    "react": "17.0.2",
-    "react-dom": "17.0.2",
-    "react-icons": "^4.3.1",
-    "react-share": "^4.4.0",
-    "react-tippy": "^1.4.0",
-    "styled-components": "^5.3.3",
-    "uuid": "^8.3.2"
+    "next": "^16.5.1",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rehype-pretty-code": "^0.14.6",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.6.1"
   },
   "devDependencies": {
-    "@types/react": "^17.0.38",
-    "@types/styled-components": "^5.1.19",
-    "@types/uuid": "^8.3.3",
-    "autoprefixer": "^10.4.1",
-    "babel-plugin-macros": "^3.1.0",
-    "babel-plugin-styled-components": "^1.13.3",
-    "date-fns": "^2.28.0",
-    "postcss": "^8.4.5",
-    "prisma": "^2.30.3",
-    "react-is": "^17.0.2",
-    "tailwindcss": "^2.2.19",
-    "twin.macro": "^2.8.2",
-    "typescript": "4.3.2"
-  },
-  "babelMacros": {
-    "twin": {
-      "preset": "styled-components"
-    }
-  },
-  "prisma": {
-    "schema": "src/prisma/schema.prisma"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "4",
+    "typescript": "^5.9.3"
   }
 }
