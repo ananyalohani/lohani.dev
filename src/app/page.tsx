@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Section from '@/components/Section';
-import { education, experience, profile, research } from '@/data/profile';
+import { education, experience, internships, profile, research } from '@/data/profile';
 import { formatDate, getPosts } from '@/lib/posts';
 
 export default function Home() {
@@ -52,24 +52,29 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section id='selected-projects' title='Selected projects'>
-        <ol className='space-y-7'>
-          {research.map((r) => (
-            <li key={r.title} className='grid gap-1 sm:grid-cols-[4rem_1fr] sm:gap-4'>
-              <span className='font-mono text-sm text-muted sm:pt-0.5'>{r.year}</span>
-              <div>
-                <h3 className='font-serif text-xl leading-snug'>{r.title}</h3>
-                <p className='text-sm text-muted'>{r.context}</p>
-                <p className='mt-2'>{r.summary}</p>
+      <Section id='experience' title='Experience'>
+        <ol className='space-y-9'>
+          {experience.map((e) => (
+            <li key={e.role + e.period}>
+              <div className='flex flex-col justify-between gap-x-4 sm:flex-row sm:items-baseline'>
+                <h3 className='font-serif text-xl leading-snug'>
+                  {e.org} <span className='text-muted'>· {e.role}</span>
+                </h3>
+                <span className='shrink-0 text-sm text-muted'>{e.period}</span>
               </div>
+              <ul className='mt-2 list-disc space-y-1.5 pl-5 marker:text-rule'>
+                {e.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section id='experience' title='Experience'>
+      <Section id='internships' title='Internships'>
         <ol className='space-y-9'>
-          {experience.map((e) => (
+          {internships.map((e) => (
             <li key={e.role + e.period}>
               <div className='flex flex-col justify-between gap-x-4 sm:flex-row sm:items-baseline'>
                 <h3 className='font-serif text-xl leading-snug'>
@@ -100,6 +105,21 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id='selected-projects' title='Selected projects'>
+        <ol className='space-y-7'>
+          {research.map((r) => (
+            <li key={r.title} className='grid gap-1 sm:grid-cols-[4rem_1fr] sm:gap-4'>
+              <span className='font-mono text-sm text-muted sm:pt-0.5'>{r.year}</span>
+              <div>
+                <h3 className='font-serif text-xl leading-snug'>{r.title}</h3>
+                <p className='text-sm text-muted'>{r.context}</p>
+                <p className='mt-2'>{r.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <Section title='Writing'>

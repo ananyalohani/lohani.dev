@@ -66,6 +66,51 @@ export const experience: Experience[] = [
   },
 ];
 
+export const internships: Experience[] = [
+  {
+    org: 'Pabio (YC21)',
+    role: 'Software Engineer Intern',
+    period: 'Sep 2022 – Oct 2022',
+    location: 'Switzerland (Remote)',
+    points: [
+      'Built the user-facing website and created new API endpoints to facilitate billing.',
+      'Built Pabio Lounge V3, an internal web app used to manage sales pipelines, which became the basis for the company’s pivot to FirstQuadrant, backed by Y Combinator.',
+    ],
+  },
+  {
+    org: 'Freelance',
+    role: 'Frontend Engineer (Part-time)',
+    period: 'Jun 2022 – Apr 2023',
+    location: 'Delhi',
+    points: [
+      'Designed and developed the landing page for Retcon, matching its brand identity with strong responsiveness and performance.',
+      'Integrated the Twilio Conversations SDK to build the chat feature in Studyverse’s virtual study rooms.',
+    ],
+  },
+  {
+    org: 'Edgio',
+    role: 'Software Engineer (Part-time)',
+    period: 'Feb 2022 – Aug 2022',
+    location: 'Arizona, USA (Remote)',
+    points: [
+      'Optimized performance for 50+ client websites, bringing Largest Contentful Paint under 2.5 seconds and improving Core Web Vitals compliance.',
+      'Validated and improved 10+ framework integration guides for Layer0.',
+      'Developed internal tooling and refined process documentation to speed up team onboarding.',
+    ],
+  },
+  {
+    org: 'Tweek Labs',
+    role: 'Frontend Engineer Intern',
+    period: 'Oct 2021 – Feb 2022',
+    location: 'New Delhi',
+    points: [
+      'Built the mobile app in React Native and the website in Next.js, with a backend on AWS Amplify and PostgreSQL.',
+      'Created high-fidelity Figma prototypes for the app and website.',
+      'Implemented a new bowling analytics screen that was featured on Shark Tank India.',
+    ],
+  },
+];
+
 export type Research = {
   title: string;
   context: string;
