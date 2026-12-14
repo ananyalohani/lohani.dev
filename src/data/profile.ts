@@ -96,6 +96,7 @@ export const projects: Project[] = [
     title: 'Retcon',
     description: 'Landing page for Retcon, a decentralized ecosystem for creating and trading in-game assets using generative ML.',
     image: '/images/projects/retcon.png',
+    href: 'https://retcon.vercel.app',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
