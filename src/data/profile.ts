@@ -123,6 +123,7 @@ export const projects: Project[] = [
     title: 'Tiiime',
     description: 'Prototype of a crowdsourced time-management app for IIIT Delhi students.',
     image: '/images/projects/tiiime.png',
+    href: 'https://www.behance.net/gallery/119369751/TIIIME-Crowdsourced-Planner-UIUX',
     tags: ['Figma', 'UI/UX', 'Prototyping'],
   },
   {
