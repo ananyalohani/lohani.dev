@@ -13,9 +13,11 @@ export default function Nav() {
   const isHome = pathname === '/';
 
   return (
-    <header className='mx-auto flex w-full max-w-2xl items-baseline justify-between gap-6 px-6 pt-10'>
+    <header className='mx-auto flex w-full max-w-2xl items-center justify-between gap-6 px-6 pt-10'>
       {isHome ? (
-        <span />
+        <span aria-hidden='true' className='font-serif text-3xl leading-none text-accent select-none'>
+          ⚘
+        </span>
       ) : (
         <Link href='/' className='font-serif text-lg tracking-tight whitespace-nowrap'>
           Ananya Lohani
