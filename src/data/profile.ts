@@ -95,20 +95,6 @@ export const research: Research[] = [
     summary:
       'Identified behavioural and physiological correlates of mood, built a prototype collecting them from Google Fit and Last.fm, and proposed logistic regression to forecast PHQ-8 scores. Poster at RIISE 2022.',
   },
-  {
-    title: 'PM2.5 air-pollution forecasting',
-    context: 'Machine Learning course, Dr. Saket Anand',
-    year: '2022',
-    summary:
-      'Compared Ridge, Random Forest, SVR and LSTM models on multivariate pollution and weather series; ensemble stacking reached 39.7 RMSE, about 43% better than baseline.',
-  },
-  {
-    title: 'GMRES and Conjugate Gradient solvers',
-    context: 'Scientific Computing, Dr. K. Kalyanaraman',
-    year: '2022',
-    summary:
-      'Krylov-subspace solvers for large sparse systems implemented from scratch in NumPy, matching SciPy to a relative error of 1e-12 to 1e-10.',
-  },
 ];
 
 export const education = [

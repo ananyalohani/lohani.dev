@@ -2,9 +2,8 @@ import Link from 'next/link';
 import { profile } from '@/data/profile';
 
 const items = [
-  { href: '/#research', label: 'Research' },
+  { href: '/#selected-projects', label: 'Projects' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/projects', label: 'Projects' },
   { href: '/blog', label: 'Writing' },
 ];
 

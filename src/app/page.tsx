@@ -52,7 +52,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section id='research' title='Research'>
+      <Section id='selected-projects' title='Selected projects'>
         <ol className='space-y-7'>
           {research.map((r) => (
             <li key={r.title} className='grid gap-1 sm:grid-cols-[4rem_1fr] sm:gap-4'>
