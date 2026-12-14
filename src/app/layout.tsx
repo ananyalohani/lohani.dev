@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: 'https://lohani.dev',
     images: [{ url: '/images/og.png', width: 1200, height: 630, alt: 'Ananya Lohani' }],
   },
-  twitter: { card: 'summary_large_image', images: ['/images/og.png'] },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.png', type: 'image/png', sizes: '192x192' }],
     apple: '/apple-touch-icon.png',
