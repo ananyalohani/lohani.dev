@@ -13,18 +13,12 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
     "next": "^16.5.1",
-    "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "rehype-pretty-code": "^0.14.6",
-    "remark-gfm": "^4.0.1",
-    "shiki": "^4.6.1"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

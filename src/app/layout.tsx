@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
-import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import { profile } from '@/data/profile';
+const TAGLINE =
+  'MSc AI student at TU Delft working on machine translation and speech for low-resource languages.';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://lohani.dev'),
   title: { default: 'Ananya Lohani', template: '%s · Ananya Lohani' },
-  description: profile.tagline,
+  description: TAGLINE,
   openGraph: {
     title: 'Ananya Lohani',
-    description: profile.tagline,
+    description: TAGLINE,
     url: 'https://lohani.dev',
     images: ['/images/ananya-seo.png'],
   },
@@ -21,8 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang='en'>
       <body className='flex min-h-screen flex-col font-sans leading-relaxed'>
-        <Nav />
-        <main className='mx-auto w-full max-w-2xl flex-1 px-6'>{children}</main>
+        <main className='mx-auto w-full max-w-2xl flex-1 px-6 pt-16 sm:pt-24'>{children}</main>
         <Footer />
       </body>
     </html>
