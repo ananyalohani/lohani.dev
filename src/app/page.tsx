@@ -13,10 +13,10 @@ export default function Home() {
           width={80}
           height={80}
           priority
-          className='h-14 w-14 rounded-full object-cover'
+          className='h-16 w-16 rounded-full object-cover sm:h-20 sm:w-20'
         />
         <div>
-          <h1 className='text-2xl font-semibold tracking-tight'>Ananya Lohani</h1>
+          <h1 className='font-serif text-3xl tracking-tight sm:text-4xl'>Ananya Lohani</h1>
           <p className='text-muted'>
             <a href='https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology' target='_blank' rel='noopener' className='link'>MSc AI</a>{' '}
             student at{' '}
@@ -26,7 +26,7 @@ export default function Home() {
       </header>
 
       <div className='mt-10 space-y-4 leading-relaxed'>
-        <p>
+        <p className='text-lg'>
           I&rsquo;ve worked on <strong className='font-semibold'>machine translation and speech for low-resource languages</strong>,
           and I&rsquo;m interested in research on <strong className='font-semibold'>inclusive speech</strong>.
         </p>
