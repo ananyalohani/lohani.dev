@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { earlier, education, profile, work } from '@/data/profile';
 
 function Heading({ children }: { children: React.ReactNode }) {
@@ -97,6 +98,11 @@ export default function Home() {
           ))}
         </ol>
       </section>
+
+      <p className='mt-14 text-sm text-muted'>
+        More: <Link href='/projects' className='link'>side projects</Link> and{' '}
+        <Link href='/blog' className='link'>writing</Link>.
+      </p>
     </>
   );
 }

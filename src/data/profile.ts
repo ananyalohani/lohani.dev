@@ -68,3 +68,55 @@ export const education = [
     note: '9.32/10, top 10%. B.Tech project on predicting mood from lifestyle data, advised by Dr. Pankaj Jalote; poster at RIISE 2022.',
   },
 ];
+export type Project = {
+  title: string;
+  description: string;
+  image: string;
+  href: string;
+  tags: string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: 'Teams',
+    description: 'Video-calling platform with group chat, auth, network-quality indicators and background filters. Built during Microsoft Engage.',
+    image: '/images/projects/teams.png',
+    href: 'https://github.com/ananyalohani/teams',
+    tags: ['Next.js', 'Express', 'MongoDB', 'Twilio'],
+  },
+  {
+    title: 'Pixell',
+    description: 'Pixel-art NFT marketplace on Ethereum supporting creation, minting and trading.',
+    image: '/images/projects/pixell.png',
+    href: 'https://github.com/ananyalohani/pixell',
+    tags: ['Next.js', 'Solidity', 'Hardhat'],
+  },
+  {
+    title: 'Ecstacy',
+    description: 'Secure e-commerce platform for peer-to-peer buying and selling.',
+    image: '/images/projects/ecstacy.jpeg',
+    href: 'https://github.com/ecstacy-fcs/client',
+    tags: ['Next.js', 'Express', 'Prisma'],
+  },
+  {
+    title: 'lohanish',
+    description: 'A Unix shell in C with 10 commands and their options.',
+    image: '/images/projects/lohanish.png',
+    href: 'https://github.com/ananyalohani/lohanish',
+    tags: ['C', 'Unix'],
+  },
+  {
+    title: 'Perceptris',
+    description: 'Multiplayer, gesture-controlled Tetris using ultrasonic, touch and piezo sensors.',
+    image: '/images/projects/perceptris.png',
+    href: 'https://github.com/ananyalohani/Perceptris',
+    tags: ['Arduino', 'Processing', 'C++'],
+  },
+  {
+    title: 'IIITD Playbook',
+    description: 'Strategies, experiences and stories to guide IIIT Delhi students.',
+    image: '/images/projects/playbook.png',
+    href: 'https://github.com/iiitdplaybook/iiitdplaybook',
+    tags: ['React', 'Firebase'],
+  },
+];
