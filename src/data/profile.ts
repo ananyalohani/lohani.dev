@@ -68,45 +68,59 @@ export const experience: Experience[] = [
 
 export const internships: Experience[] = [
   {
-    org: 'Pabio (YC21)',
-    role: 'Software Engineer Intern',
+    org: 'Pabio',
+    role: 'Full-stack Intern',
     period: 'Sep 2022 – Oct 2022',
     location: 'Switzerland (Remote)',
     points: [
-      'Built the user-facing website and created new API endpoints to facilitate billing.',
-      'Built Pabio Lounge V3, an internal web app used to manage sales pipelines, which became the basis for the company’s pivot to FirstQuadrant, backed by Y Combinator.',
-    ],
-  },
-  {
-    org: 'Freelance',
-    role: 'Frontend Engineer (Part-time)',
-    period: 'Jun 2022 – Apr 2023',
-    location: 'Delhi',
-    points: [
-      'Designed and developed the landing page for Retcon, matching its brand identity with strong responsiveness and performance.',
-      'Integrated the Twilio Conversations SDK to build the chat feature in Studyverse’s virtual study rooms.',
+      'Built and maintained the user-facing website and internal platform using Next.js and TypeScript.',
+      'Created API endpoints in NestJS to add new functionality.',
+      'Built Pabio Lounge V3, an internal platform used to manage sales and after-sales pipelines, using Remix.',
     ],
   },
   {
     org: 'Edgio',
-    role: 'Software Engineer (Part-time)',
+    role: 'Software Engineer',
     period: 'Feb 2022 – Aug 2022',
-    location: 'Arizona, USA (Remote)',
+    location: 'United States (Remote)',
     points: [
-      'Optimized performance for 50+ client websites, bringing Largest Contentful Paint under 2.5 seconds and improving Core Web Vitals compliance.',
-      'Validated and improved 10+ framework integration guides for Layer0.',
-      'Developed internal tooling and refined process documentation to speed up team onboarding.',
+      'Optimized the websites of 50+ prospects by reducing Largest Contentful Paint to under 2.5s.',
+      'Revised and updated the documentation for 40+ framework guides for Layer0 integration.',
+      'Assisted the pre-sales team with technical support to convert prospects into customers.',
+      'Worked on internal process documentation and tooling for the team.',
+    ],
+  },
+  {
+    org: 'Studyverse',
+    role: 'Frontend Engineer (Freelance)',
+    period: 'Jun 2022 – Jul 2022',
+    location: 'San Francisco Bay Area (Remote)',
+    points: [
+      'Built and maintained the web app using Next.js, TypeScript, Tailwind CSS and Twilio.',
+      'Integrated the Twilio Conversations SDK to build the chat feature of the virtual study rooms.',
+      'Created reusable, interactive and accessible UI components and connected them to the GraphQL + Apollo backend.',
     ],
   },
   {
     org: 'Tweek Labs',
-    role: 'Frontend Engineer Intern',
+    role: 'Frontend Engineer (Part-time)',
     period: 'Oct 2021 – Feb 2022',
-    location: 'New Delhi',
+    location: 'New Delhi (Hybrid)',
     points: [
-      'Built the mobile app in React Native and the website in Next.js, with a backend on AWS Amplify and PostgreSQL.',
-      'Created high-fidelity Figma prototypes for the app and website.',
-      'Implemented a new bowling analytics screen that was featured on Shark Tank India.',
+      'Built the mobile app in React Native (Expo) and the website in Next.js, with the backend in AWS Amplify and PostgreSQL.',
+      'Created high-fidelity Figma prototypes for the mobile app and website.',
+      'Implemented a new bowling analytics screen that was featured in S1 E33 of Shark Tank India.',
+    ],
+  },
+  {
+    org: 'Microsoft',
+    role: 'Engage Mentee',
+    period: 'Jun 2021 – Jul 2021',
+    location: 'New Delhi (Remote)',
+    points: [
+      'Selected for Microsoft Engage, a mentorship program organized by Microsoft.',
+      'Designed and developed a fully featured Microsoft Teams clone with video calls, group chat, authentication, network quality indicators and background filters.',
+      'Supported 25+ participants exchanging media via a Twilio SFU.',
     ],
   },
 ];
